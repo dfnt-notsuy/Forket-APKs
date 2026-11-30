@@ -1,16 +1,16 @@
 {
-  "latest_version": "1.6.0",
-  "latest_version_code": 1600,
-  "tag": "v1.6.0",
-  "published_at": "2026-11-28T18:44:35Z",
+  "latest_version": "1.7.0",
+  "latest_version_code": 1700,
+  "tag": "v1.7.0",
+  "published_at": "2026-11-30T17:59:21Z",
   "grace_hours": 24,
   "force_immediately": false,
   "min_supported_version_code": 0,
   "apk_assets": {
-    "arm64-v8a": "forket-1.6.0-arm64-v8a-release.apk",
-    "armeabi-v7a": "forket-1.6.0-armeabi-v7a-release.apk",
-    "x86_64": "forket-1.6.0-x86_64-release.apk",
-    "x86": "forket-1.6.0-x86-release.apk",
-    "universal": "forket-1.6.0-universal-release.apk"
+    "arm64-v8a": "forket-1.7.0-arm64-v8a-release.apk",
+    "armeabi-v7a": "forket-1.7.0-armeabi-v7a-release.apk",
+    "x86_64": "forket-1.7.0-x86_64-release.apk",
+    "x86": "forket-1.7.0-x86-release.apk",
+    "universal": "forket-1.7.0-universal-release.apk"
   }
 }
