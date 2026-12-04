@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+.release-markdown h1,
+.release-markdown h2,
+.release-markdown h3 {
+  @apply mt-4 mb-2 font-bold text-slate-900 dark:text-white;
+}
+
+.release-markdown h1:first-child,
+.release-markdown h2:first-child,
+.release-markdown h3:first-child {
+  @apply mt-0;
+}
+
+.release-markdown h1 {
+  @apply text-base;
+}
+
+.release-markdown h2 {
+  @apply text-sm;
+}
+
+.release-markdown h3 {
+  @apply text-sm;
+}
+
+.release-markdown p {
+  @apply my-2 leading-relaxed;
+}
+
+.release-markdown p:first-child {
+  @apply mt-0;
+}
+
+.release-markdown p:last-child {
+  @apply mb-0;
+}
+
+.release-markdown ul {
+  @apply my-2 list-disc space-y-1 pl-5;
+}
+
+.release-markdown ol {
+  @apply my-2 list-decimal space-y-1 pl-5;
+}
+
+.release-markdown a {
+  @apply text-amber-600 underline hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300;
+}
+
+.release-markdown code {
+  @apply rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200;
+}
+
+.release-markdown pre {
+  @apply my-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100;
+}
+
+.release-markdown pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+.release-markdown blockquote {
+  @apply my-2 border-l-2 border-amber-500 pl-3 text-slate-600 italic dark:text-slate-400;
+}

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "locket-dio-4ca9c"
+  },
+  "site": "forketxdio",
+  "targets": {
+    "locket-dio-4ca9c": {
+      "hosting": {
+        "forketxdio": [
+          "forketxdio"
+        ]
+      }
+    }
+  }
+}

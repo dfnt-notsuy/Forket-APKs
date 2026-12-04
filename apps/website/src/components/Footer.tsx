@@ -1,0 +1,65 @@
+import { AlertTriangle, Bug, MessageCircle, Send } from 'lucide-react';
+import { GITHUB_ISSUES_URL } from '../services/githubReleases';
+
+export function Footer() {
+  return (
+    <footer className="mt-10 border-t border-slate-200 bg-white/70 py-8 dark:border-slate-800 dark:bg-slate-950/60">
+      <div className="mx-auto max-w-5xl space-y-6 px-4 sm:px-6">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300">
+          <div className="mb-2 flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
+            <AlertTriangle className="h-4 w-4 text-amber-500" />
+            <span>Lưu ý khi tải &amp; cài đặt APK</span>
+          </div>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Yêu cầu hệ điều hành Android 12 trở lên.</li>
+            <li>
+              Nếu không rõ kiến trúc CPU của máy, hãy ưu tiên thử{' '}
+              <code>arm64-v8a</code> trước, hoặc dùng bản <code>universal</code>.
+            </li>
+            <li>
+              Android chỉ cho phép cập nhật đè trực tiếp nếu bản mới được ký
+              bằng cùng khóa với bản đang cài trên máy.
+            </li>
+          </ul>
+        </div>
+
+        <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center dark:text-slate-400">
+          <p>
+            Forket được phát triển trong dự án Locket Dio · Dữ liệu lấy trực
+            tiếp từ GitHub Releases.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={GITHUB_ISSUES_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
+            >
+              <Bug className="h-3.5 w-3.5" />
+              <span>Báo lỗi / Góp ý</span>
+            </a>
+            <a
+              href="https://t.me/Forket_Android"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
+            >
+              <Send className="h-3.5 w-3.5 text-sky-500" />
+              <span>Kênh Telegram</span>
+            </a>
+            <a
+              href="https://t.me/+9Hh-mUgOejU4ZDI9"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-sky-500" />
+              <span>Nhóm chat</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
