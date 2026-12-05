@@ -11,8 +11,19 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 12 trở lên" />
-  <img src="https://img.shields.io/badge/Kotlin-2.4.20-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.20" />
-  <img src="https://img.shields.io/badge/Compose-1.11.1-4285F4?logo=jetpackcompose&amp;logoColor=white" alt="Compose 1.11.1" />
+  <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.5.0" />
+  <img src="https://img.shields.io/badge/Compose%20Multiplatform-1.13.0--rc01-4285F4?logo=jetpackcompose&amp;logoColor=white" alt="Compose Multiplatform 1.13.0-rc01" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AGP-9.1.1-34A853?logo=android&amp;logoColor=white" alt="Android Gradle Plugin 9.1.1" />
+  <img src="https://img.shields.io/badge/Gradle-9.3.1-02303A?logo=gradle&amp;logoColor=white" alt="Gradle 9.3.1" />
+  <img src="https://img.shields.io/badge/Firebase%20BOM-35.2.0-FFCA28?logo=firebase&amp;logoColor=black" alt="Firebase BOM 35.2.0" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Miuix-0.9.5--rc04-4D6AFF" alt="Miuix 0.9.5-rc04" />
+  <img src="https://img.shields.io/badge/COUI-2.1.0-00A9F4" alt="COUI 2.1.0" />
 </p>
 
 <p align="center">
@@ -35,6 +46,8 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
   - [👥 Bạn bè và khoảnh khắc](#friends)
   - [💬 Tin nhắn và nhóm](#chat)
   - [🧩 Widget màn hình chính](#widget)
+  - [🎨 Giao diện và chủ đề](#appearance)
+  - [🔄 Đồng bộ và tự động hóa](#sync)
   - [🛠️ Hồ sơ, cài đặt và công cụ](#account)
 - [📥 Tải và cài đặt](#install)
 - [📱 Yêu cầu và quyền ứng dụng](#permissions)
@@ -49,44 +62,56 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 ### 📸 Camera và đăng khoảnh khắc
 
 - Chụp ảnh hoặc quay video bằng camera trước/sau, hoặc chọn nội dung từ thư viện.
-- Cắt ảnh, chỉnh khung hình, cắt ngắn và xử lý video trước khi đăng.
-- Thêm caption hoặc tin nhắn kèm theo khoảnh khắc.
-- Chọn người xem: riêng tư, tất cả bạn bè hoặc những người bạn được chọn.
-- Áp dụng bộ lọc màu với xem trước trực tiếp; có thêm bộ lọc và công cụ tùy chỉnh camera khi dịch vụ cung cấp.
-- Lưu ảnh hoặc video về thiết bị.
-- Tùy chỉnh giao diện camera, bố cục và khung ảnh.
-
-<a id="friends"></a>
+- Xem trước GPU liên tục; menu neo gom các công cụ và điều khiển chụp.
+- Cắt ảnh, chỉnh khung hình, cắt ngắn video và xử lý nội dung trước khi đăng.
+- Dùng AI tách chủ thể để tạo nền camera; giữ nguyên nền PNG trong suốt khi xử lý.
+- Thêm caption, gửi @mention theo hàng đợi và tạo caption chứa liên kết có thể chạm mở.
+- Mở liên kết caption trong trình chỉnh sửa, lịch sử và widget.
+- Khi xuất video, giữ lớp phủ caption và âm thanh; GIF động giữ thời gian hiển thị từng khung.
+- Chọn người xem: riêng tư, tất cả bạn bè hoặc những người bạn được chọn; lưu ảnh/video về thiết bị.
+- Áp dụng bộ lọc màu với xem trước; tùy chỉnh camera, bố cục và khung ảnh.<a id="friends"></a>
 ### 👥 Bạn bè và khoảnh khắc
 
 - Xem danh sách bạn bè, tìm kiếm và gửi hoặc xử lý lời mời kết bạn.
-- Xem lịch sử khoảnh khắc, lọc theo người đăng và xem lại các bài đã chia sẻ.
-- Xem lịch hoạt động và chuỗi ngày đăng.
-- Xem Rollcall theo tuần, thả cảm xúc và bình luận.
-
-<a id="chat"></a>
+- Xem lịch sử khoảnh khắc theo người đăng; mở trình xem riêng theo ngày và chia sẻ từ đó.
+- Xem lịch hoạt động, chuỗi ngày đăng và phần tóm tắt hoạt động/lượt cảm xúc rõ ràng hơn.
+- Xem Rollcall theo tuần, thả cảm xúc và bình luận. Tính năng đăng bài Rollcall hiện chưa khả dụng.
+- Dữ liệu bạn bè được đồng bộ theo từng phần để cập nhật nội dung mới hiệu quả hơn.<a id="chat"></a>
 ### 💬 Tin nhắn và nhóm
 
-- Xem các cuộc trò chuyện và gửi tin nhắn, biểu cảm hoặc nội dung khoảnh khắc.
+- Xem cuộc trò chuyện, tin nhắn, biểu cảm và nội dung khoảnh khắc.
+- Tự phát video đang hiển thị trong cuộc trò chuyện.
+- Cải thiện cử chỉ vuốt chuyển trang và ưu tiên tần số quét cao nhất mà thiết bị hỗ trợ.
 - Tạo nhóm chat, quản lý thành viên, đổi tên, cập nhật ảnh nhóm và tắt thông báo.
-- Tải lại hoặc gửi lại tin nhắn khi gặp lỗi mạng.
-
-<a id="widget"></a>
+- Tải lại hoặc gửi lại tin nhắn khi gặp lỗi mạng.<a id="widget"></a>
 ### 🧩 Widget màn hình chính
 
-- Hiển thị khoảnh khắc của bạn bè trên màn hình chính Android.
-- Chọn khung có sẵn hoặc dùng khung PNG tùy chỉnh.
-- Tùy chỉnh màu và độ dày viền, kích thước, góc bo và một số huy hiệu.
+- Hiển thị khoảnh khắc bạn bè trên màn hình chính Android.
+- Chọn khung có sẵn hoặc dùng khung PNG tùy chỉnh; điều chỉnh viền, màu, kích thước và góc bo.
+- Mở caption liên kết trực tiếp từ widget.
 - Widget đồng bộ định kỳ; Android có thể giới hạn cập nhật nền theo chế độ pin của thiết bị.
 
-<a id="account"></a>
+<a id="appearance"></a>
+### 🎨 Giao diện và chủ đề
+
+- Tùy chỉnh màu chuyển sắc Locketism và màu nhấn.
+- Đồng bộ màu với chủ đề hồ sơ chia sẻ.
+- Tự điều chỉnh tương phản của lớp phủ và thanh hệ thống theo hình nền tối.
+- Hộp thoại dùng màu theo đúng ngữ cảnh giao diện; điều khiển media thích ứng hơn với kích thước màn hình.
+
+<a id="sync"></a>
+### 🔄 Đồng bộ và tự động hóa
+
+- Đọc hội thoại, tin nhắn và khoảnh khắc qua Firestore v1 gRPC, có DIO làm phương án dự phòng; đồng bộ bù dữ liệu bạn bè theo từng phần.
+- Tự động hóa streak có thể lên lịch chạy lúc 12:00, 18:00 và 22:00 theo giờ Việt Nam.
+- Khôi phục phiên streak sau khi đăng nhập, xử lý an toàn khi refresh token luân chuyển và tăng độ ổn định của token App Check.
+- Bổ sung chẩn đoán tải lên để dễ xác định lỗi hơn.<a id="account"></a>
 ### 🛠️ Hồ sơ, cài đặt và công cụ
 
 - Xem thông tin hồ sơ, trạng thái gói và thống kê tải lên.
 - Chuyển đổi giữa các tài khoản đã lưu trên thiết bị.
 - Tùy chỉnh giao diện, cử chỉ điều hướng và cài đặt camera.
 - Các công cụ tài khoản gồm quản lý lời mời, thông tin Celebrity, xuất dữ liệu và hỗ trợ khôi phục chuỗi. Một số công cụ phụ thuộc quyền của tài khoản hoặc dịch vụ.
-
 <a id="install"></a>
 ## 📥 Tải và cài đặt
 
@@ -111,6 +136,7 @@ Bạn có thể xem Điều khoản sử dụng và Chính sách quyền riêng 
 
 Một số tính năng cần đăng nhập, quyền phù hợp hoặc gói tài khoản tương ứng. Khả năng hoạt động cũng có thể thay đổi khi dịch vụ Locket hoặc các dịch vụ liên quan cập nhật.
 
+Tính năng đăng bài Rollcall hiện chưa khả dụng.
 <a id="support"></a>
 ## 🤝 Cộng đồng và hỗ trợ
 
