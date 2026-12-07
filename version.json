@@ -12,5 +12,13 @@
     "x86_64": "forket-2.1.1-x86_64-release.apk",
     "x86": "forket-2.1.1-x86-release.apk",
     "universal": "forket-2.1.1-universal-release.apk"
+  },
+  "assets_updated_at": "2026-12-07T09:37:14Z",
+  "apk_assets_sha256": {
+    "arm64-v8a": "f0270771113a51fc5e5697a4747bc0305a95de9d85e20d747252b2aaf08fdb71",
+    "armeabi-v7a": "54cb42395a555c218a1a8ee074cfbe418286672746fc4fdaec42319d163a6e67",
+    "x86_64": "43911a65f9ee36d1e5db000605b9a3cd21859aef440c528fb3b783315980b5d7",
+    "x86": "c2eb7529dd3065aad45aa1c279bf7d6a3ce715f72dbb1855dad5d04268620774",
+    "universal": "c0bb3abc5924ce609d70222b167da032f409ee64e3abe48e73b04df5a7ed6328"
   }
 }
