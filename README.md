@@ -66,15 +66,23 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Cắt ảnh, chỉnh khung hình, cắt ngắn video và xử lý nội dung trước khi đăng.
 - Dùng AI tách chủ thể để tạo nền camera; giữ nguyên nền PNG trong suốt khi xử lý.
 - Thêm caption, gửi @mention theo hàng đợi và tạo caption chứa liên kết có thể chạm mở.
+- Tạo caption Fitness lấy số bước, quãng đường và buổi tập gần đây qua Health Connect; hỗ trợ cảm biến hoạt động làm nguồn dự phòng và chọn chỉ số trong Studio.
+- Studio hợp nhất overlay Dio với chú thích từ backend Locket US và Remote Config, lọc theo khu vực/trạng thái khả dụng và giữ overlay chiến dịch còn hoạt động.
+- Cửa sổ quyền Health Connect thích ứng với theme; thao tác cấp quyền tự xuống dòng trên màn hình hẹp và tiêu đề dài không che các nút.
+- Caption âm nhạc và phần xem trước bài đăng nhạc dùng equalizer mượt hơn; chỉ chạy hoạt ảnh khi nhạc đang phát.
 - Mở liên kết caption trong trình chỉnh sửa, lịch sử và widget.
 - Khi xuất video, giữ lớp phủ caption và âm thanh; GIF động giữ thời gian hiển thị từng khung.
 - Chọn người xem: riêng tư, tất cả bạn bè hoặc những người bạn được chọn; lưu ảnh/video về thiết bị.
-- Áp dụng bộ lọc màu với xem trước; tùy chỉnh camera, bố cục và khung ảnh.<a id="friends"></a>
+- Áp dụng bộ lọc màu với xem trước; tùy chỉnh camera, bố cục và khung ảnh.
+- Chạy đồng thời hiệu ứng đặt lại biến đổi camera và hiệu ứng hiện ảnh trong phản hồi để thao tác liền mạch.
+- Giữ nhãn kiểu camera/bộ lọc, tiến trình tải lên và số bài mới hiển thị khi rời trang; Filter Studio có vòng đời chuyển cảnh riêng với thời lượng ngắn hơn.
+<a id="friends"></a>
 ### 👥 Bạn bè và khoảnh khắc
 
 - Xem danh sách bạn bè, tìm kiếm và gửi hoặc xử lý lời mời kết bạn.
 - Xem lịch sử khoảnh khắc theo người đăng; mở trình xem riêng theo ngày và chia sẻ từ đó.
 - Xem lịch hoạt động, chuỗi ngày đăng và phần tóm tắt hoạt động/lượt cảm xúc rõ ràng hơn.
+- Làm mượt thao tác chuyển tháng trên lịch và làm mới nguồn cấp đã lọc ở chế độ nền mỗi 30 giây mà không làm gián đoạn nội dung đang xem.
 - Xem Rollcall theo tuần, thả cảm xúc và bình luận. Tính năng đăng bài Rollcall hiện chưa khả dụng.
 - Dữ liệu bạn bè được đồng bộ theo từng phần để cập nhật nội dung mới hiệu quả hơn.<a id="chat"></a>
 ### 💬 Tin nhắn và nhóm
@@ -95,9 +103,12 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 ### 🎨 Giao diện và chủ đề
 
 - Tùy chỉnh màu chuyển sắc Locketism và màu nhấn.
+- Dùng chung hình nền Locketism giữa các trang.
+- Tôn trọng cài đặt tắt hoạt ảnh của hệ thống trong hiệu ứng tải, chào mừng, chia sẻ và tua lại; thao tác kéo giảm chấn kết thúc theo ngưỡng hiển thị hoạt ảnh.
 - Đồng bộ màu với chủ đề hồ sơ chia sẻ.
 - Tự điều chỉnh tương phản của lớp phủ và thanh hệ thống theo hình nền tối.
 - Hộp thoại dùng màu theo đúng ngữ cảnh giao diện; điều khiển media thích ứng hơn với kích thước màn hình.
+- Các chuyển cảnh giữ lại trạng thái camera, bộ lọc, tiến trình tải lên và số bài mới; Filter Studio dùng thời lượng ngắn hơn.
 
 <a id="sync"></a>
 ### 🔄 Đồng bộ và tự động hóa
