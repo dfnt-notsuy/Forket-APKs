@@ -68,6 +68,7 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Duyệt lựa chọn khung ảnh đơn theo từng danh mục và xem hiệu ứng tráng ảnh khi áp dụng bộ lọc AI.
 - Mở rộng bộ lọc màu với LUT .cube tùy chỉnh, chỉnh tông màu, lưới căn bố cục và thước cân bằng ảo theo cảm biến.
 - Thêm hình nền động riêng tư và preset Zyx; cải thiện chụp ảnh tĩnh theo cảm biến, bổ sung tùy chọn chụp nhanh.
+- Trên Android 14 trở lên, chụp ảnh Ultra HDR và xem trước HLG 10-bit khi thiết bị hỗ trợ.
 - Thêm caption, gửi @mention theo hàng đợi và tạo caption chứa liên kết có thể chạm mở.
 - Tạo caption Fitness lấy số bước, quãng đường và buổi tập gần đây qua Health Connect; hỗ trợ cảm biến hoạt động làm nguồn dự phòng và chọn chỉ số trong Studio.
 - Giữ loại overlay Steps và Workout qua tải lên trực tiếp lẫn chỉnh sửa thủ công; dùng dữ liệu thời tiết từ overlay Locket.
@@ -89,6 +90,7 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Monthly Rewind tải nội dung theo trang, có thể tiếp tục sau khi tạm dừng và xuất video với phương án dự phòng được cải thiện.
 - Nguồn cấp cache theo tài khoản có thể xem ngoại tuyến; ảnh lỗi được thử tải lại khi mạng hồi phục, video Story được cache và dữ liệu xuất chia sẻ tạm được giới hạn.
 - Gộp khoảnh khắc từ cache và các trang tải thêm theo thứ tự ổn định; cache ảnh được tách theo tài khoản.
+- Mở rộng cache ảnh trên đĩa và tăng số yêu cầu HTTP dùng chung được xử lý đồng thời.
 - Xem lịch hoạt động, chuỗi ngày đăng và phần tóm tắt hoạt động/lượt cảm xúc rõ ràng hơn.
 - Cải thiện độ tương phản và bố cục tháng của lịch POP.
 - Làm mượt thao tác chuyển tháng trên lịch và làm mới nguồn cấp đã lọc ở chế độ nền mỗi 30 giây mà không làm gián đoạn nội dung đang xem.
@@ -118,7 +120,7 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Tùy chỉnh màu chuyển sắc Locketism và màu nhấn.
 - Bổ sung theme POP với bảng màu, họa tiết, đường viền và bóng đổ có thể tùy chỉnh; áp dụng phong cách POP trên Camera, Trò chuyện, Lịch sử, Rollcall, Mạng xã hội, Hồ sơ, Cài đặt, Công cụ và Widget.
 - Chuyển các điều khiển dùng chung và bề mặt Liquid Glass sang COUI; mở rộng bản dịch giao diện tiếng Anh và tiếng Việt.
-- Thêm hiệu ứng tuyết rơi tương tác với thao tác lắc/chạm cùng các biểu tượng launcher chủ đề âm nhạc, Giáng sinh và Năm Ngọ.
+- Thêm hiệu ứng tuyết rơi tương tác với thao tác lắc/chạm, 6 biểu tượng launcher chủ đề âm nhạc, 2 biểu tượng Giáng sinh và biểu tượng Năm Ngọ.
 - Tinh chỉnh lớp nền/tiền cảnh adaptive icon, khoảng đệm biểu tượng mặc định và kích thước trái tim đơn sắc; thêm lối tắt theo ngôn ngữ tới Camera, Lịch sử và Tin nhắn.
 - Dùng chung hình nền Locketism giữa các trang.
 - Tôn trọng cài đặt tắt hoạt ảnh của hệ thống trong hiệu ứng tải, chào mừng, chia sẻ và tua lại; thao tác kéo giảm chấn kết thúc theo ngưỡng hiển thị hoạt ảnh.
@@ -143,6 +145,7 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Xem thông tin hồ sơ, trạng thái gói và thống kê tải lên.
 - Chuyển đổi giữa các tài khoản đã lưu trên thiết bị.
 - Đồng bộ theme POP trên thẻ hồ sơ, thử tải lại tài nguyên thẻ bạn bè còn thiếu và tách cache hồ sơ theo tài khoản đang hoạt động.
+- Làm mới giao diện điện thoại xem trước lời mời Celebrity và bản xem trước Widget.
 - Ghi nhớ tùy chọn camera và Widget; tải thiết lập an toàn hơn khi ứng dụng khởi động.
 - Thu gọn tiêu đề mở rộng trên trang biểu tượng ứng dụng POP và trang mời bạn bè.
 - Tùy chỉnh giao diện, cử chỉ điều hướng và cài đặt camera.
