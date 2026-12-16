@@ -65,8 +65,12 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Xem trước GPU liên tục; menu neo gom các công cụ và điều khiển chụp.
 - Cắt ảnh, chỉnh khung hình, cắt ngắn video và xử lý nội dung trước khi đăng.
 - Dùng AI tách chủ thể để tạo nền camera; giữ nguyên nền PNG trong suốt khi xử lý.
+- Duyệt lựa chọn khung ảnh đơn theo từng danh mục và xem hiệu ứng tráng ảnh khi áp dụng bộ lọc AI.
+- Mở rộng bộ lọc màu với LUT .cube tùy chỉnh, chỉnh tông màu, lưới căn bố cục và thước cân bằng ảo theo cảm biến.
+- Thêm hình nền động riêng tư và preset Zyx; cải thiện chụp ảnh tĩnh theo cảm biến, bổ sung tùy chọn chụp nhanh.
 - Thêm caption, gửi @mention theo hàng đợi và tạo caption chứa liên kết có thể chạm mở.
 - Tạo caption Fitness lấy số bước, quãng đường và buổi tập gần đây qua Health Connect; hỗ trợ cảm biến hoạt động làm nguồn dự phòng và chọn chỉ số trong Studio.
+- Giữ loại overlay Steps và Workout qua tải lên trực tiếp lẫn chỉnh sửa thủ công; dùng dữ liệu thời tiết từ overlay Locket.
 - Studio hợp nhất overlay Dio với chú thích từ backend Locket US và Remote Config, lọc theo khu vực/trạng thái khả dụng và giữ overlay chiến dịch còn hoạt động.
 - Cửa sổ quyền Health Connect thích ứng với theme; thao tác cấp quyền tự xuống dòng trên màn hình hẹp và tiêu đề dài không che các nút.
 - Caption âm nhạc và phần xem trước bài đăng nhạc dùng equalizer mượt hơn; chỉ chạy hoạt ảnh khi nhạc đang phát.
@@ -81,15 +85,23 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 
 - Xem danh sách bạn bè, tìm kiếm và gửi hoặc xử lý lời mời kết bạn.
 - Xem lịch sử khoảnh khắc theo người đăng; mở trình xem riêng theo ngày và chia sẻ từ đó.
+- Catch Up hiển thị nội dung đã lưu sớm hơn qua bộ thẻ vuốt và có lối tắt Widget.
+- Monthly Rewind tải nội dung theo trang, có thể tiếp tục sau khi tạm dừng và xuất video với phương án dự phòng được cải thiện.
+- Nguồn cấp cache theo tài khoản có thể xem ngoại tuyến; ảnh lỗi được thử tải lại khi mạng hồi phục, video Story được cache và dữ liệu xuất chia sẻ tạm được giới hạn.
+- Gộp khoảnh khắc từ cache và các trang tải thêm theo thứ tự ổn định; cache ảnh được tách theo tài khoản.
 - Xem lịch hoạt động, chuỗi ngày đăng và phần tóm tắt hoạt động/lượt cảm xúc rõ ràng hơn.
+- Cải thiện độ tương phản và bố cục tháng của lịch POP.
 - Làm mượt thao tác chuyển tháng trên lịch và làm mới nguồn cấp đã lọc ở chế độ nền mỗi 30 giây mà không làm gián đoạn nội dung đang xem.
-- Xem Rollcall theo tuần, thả cảm xúc và bình luận. Tính năng đăng bài Rollcall hiện chưa khả dụng.
+- Xem Rollcall theo tuần, thả cảm xúc và bình luận; lưu mốc bình luận đã xem riêng cho từng bài. Tính năng đăng bài Rollcall hiện chưa khả dụng.
 - Dữ liệu bạn bè được đồng bộ theo từng phần để cập nhật nội dung mới hiệu quả hơn.<a id="chat"></a>
 ### 💬 Tin nhắn và nhóm
 
 - Xem cuộc trò chuyện, tin nhắn, biểu cảm và nội dung khoảnh khắc.
 - Tự phát video đang hiển thị trong cuộc trò chuyện.
+- Giữ reaction và bản xem trước reaction khi làm mới dữ liệu cũ; nhận diện thông báo reaction và cải thiện tải lịch sử hội thoại theo thứ tự đảo ngược.
+- Tinh chỉnh hội thoại nhóm và hoạt động nền; kết nối chat nhóm qua socket chính thức kèm phương án dự phòng cũ.
 - Cải thiện cử chỉ vuốt chuyển trang và ưu tiên tần số quét cao nhất mà thiết bị hỗ trợ.
+- Cử chỉ kéo dọc để làm mới không chiếm thao tác vuốt ngang chuyển trang.
 - Tạo nhóm chat, quản lý thành viên, đổi tên, cập nhật ảnh nhóm và tắt thông báo.
 - Tải lại hoặc gửi lại tin nhắn khi gặp lỗi mạng.<a id="widget"></a>
 ### 🧩 Widget màn hình chính
@@ -97,30 +109,42 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 - Hiển thị khoảnh khắc bạn bè trên màn hình chính Android.
 - Chọn khung có sẵn hoặc dùng khung PNG tùy chỉnh; điều chỉnh viền, màu, kích thước và góc bo.
 - Mở caption liên kết trực tiếp từ widget.
+- Hỗ trợ lối tắt Widget để mở nhanh bộ thẻ Catch Up và áp dụng theme POP cho widget.
 - Widget đồng bộ định kỳ; Android có thể giới hạn cập nhật nền theo chế độ pin của thiết bị.
 
 <a id="appearance"></a>
 ### 🎨 Giao diện và chủ đề
 
 - Tùy chỉnh màu chuyển sắc Locketism và màu nhấn.
+- Bổ sung theme POP với bảng màu, họa tiết, đường viền và bóng đổ có thể tùy chỉnh; áp dụng phong cách POP trên Camera, Trò chuyện, Lịch sử, Rollcall, Mạng xã hội, Hồ sơ, Cài đặt, Công cụ và Widget.
+- Chuyển các điều khiển dùng chung và bề mặt Liquid Glass sang COUI; mở rộng bản dịch giao diện tiếng Anh và tiếng Việt.
+- Thêm hiệu ứng tuyết rơi tương tác với thao tác lắc/chạm cùng các biểu tượng launcher chủ đề âm nhạc, Giáng sinh và Năm Ngọ.
+- Tinh chỉnh lớp nền/tiền cảnh adaptive icon, khoảng đệm biểu tượng mặc định và kích thước trái tim đơn sắc; thêm lối tắt theo ngôn ngữ tới Camera, Lịch sử và Tin nhắn.
 - Dùng chung hình nền Locketism giữa các trang.
 - Tôn trọng cài đặt tắt hoạt ảnh của hệ thống trong hiệu ứng tải, chào mừng, chia sẻ và tua lại; thao tác kéo giảm chấn kết thúc theo ngưỡng hiển thị hoạt ảnh.
 - Đồng bộ màu với chủ đề hồ sơ chia sẻ.
 - Tự điều chỉnh tương phản của lớp phủ và thanh hệ thống theo hình nền tối.
 - Hộp thoại dùng màu theo đúng ngữ cảnh giao diện; điều khiển media thích ứng hơn với kích thước màn hình.
+- Có thể giới hạn tần số quét, tùy chỉnh reaction nhanh và bật/tắt hoạt ảnh reaction.
 - Các chuyển cảnh giữ lại trạng thái camera, bộ lọc, tiến trình tải lên và số bài mới; Filter Studio dùng thời lượng ngắn hơn.
 
 <a id="sync"></a>
 ### 🔄 Đồng bộ và tự động hóa
 
 - Đọc hội thoại, tin nhắn và khoảnh khắc qua Firestore v1 gRPC, có DIO làm phương án dự phòng; đồng bộ bù dữ liệu bạn bè theo từng phần.
+- Đọc reaction, số liệu, quan hệ bạn bè, lời mời và danh sách chặn qua gRPC; làm mới dữ liệu xã hội từ luồng cập nhật trực tiếp.
+- Theo dõi cập nhật Firestore theo từng tài khoản và gom cursor thông báo.
 - Tự động hóa streak có thể lên lịch chạy lúc 12:00, 18:00 và 22:00 theo giờ Việt Nam.
+- Khôi phục phiên Auto-Streak đã liên kết mà vẫn giữ thiết lập đã lưu.
 - Khôi phục phiên streak sau khi đăng nhập, xử lý an toàn khi refresh token luân chuyển và tăng độ ổn định của token App Check.
 - Bổ sung chẩn đoán tải lên để dễ xác định lỗi hơn.<a id="account"></a>
 ### 🛠️ Hồ sơ, cài đặt và công cụ
 
 - Xem thông tin hồ sơ, trạng thái gói và thống kê tải lên.
 - Chuyển đổi giữa các tài khoản đã lưu trên thiết bị.
+- Đồng bộ theme POP trên thẻ hồ sơ, thử tải lại tài nguyên thẻ bạn bè còn thiếu và tách cache hồ sơ theo tài khoản đang hoạt động.
+- Ghi nhớ tùy chọn camera và Widget; tải thiết lập an toàn hơn khi ứng dụng khởi động.
+- Thu gọn tiêu đề mở rộng trên trang biểu tượng ứng dụng POP và trang mời bạn bè.
 - Tùy chỉnh giao diện, cử chỉ điều hướng và cài đặt camera.
 - Các công cụ tài khoản gồm quản lý lời mời, thông tin Celebrity, xuất dữ liệu và hỗ trợ khôi phục chuỗi. Một số công cụ phụ thuộc quyền của tài khoản hoặc dịch vụ.
 <a id="install"></a>
@@ -130,6 +154,7 @@ Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính
 2. Nếu có nhiều biến thể, chọn đúng kiến trúc thiết bị; chọn bản universal nếu release có cung cấp.
 3. Mở APK trên điện thoại và làm theo hướng dẫn cài đặt của Android. Có thể cần cho phép ứng dụng tải APK được cài ứng dụng.
 4. Khi có phiên bản mới, cài APK mới để cập nhật. Android chỉ cho cập nhật trực tiếp nếu bản mới được ký bằng cùng khóa với bản đang cài.
+5. Chọn kênh cập nhật Release hoặc Nightly nếu muốn dùng bản phát hành ổn định hoặc bản thử nghiệm.
 
 <a id="permissions"></a>
 ## 📱 Yêu cầu và quyền ứng dụng
