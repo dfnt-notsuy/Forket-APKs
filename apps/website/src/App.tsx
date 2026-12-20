@@ -1,3 +1,5 @@
+import { github } from './config';
+import { SupportBanner } from './components/Support';
 import {
   AlertCircle,
   Clock,
@@ -15,7 +17,6 @@ import { ReleaseCard } from './components/ReleaseCard';
 import { StatsOverview } from './components/StatsOverview';
 import { useReleases } from './hooks/useReleases';
 import {
-  GITHUB_RELEASES_URL,
   getSavedGitHubToken,
   saveGitHubToken,
 } from './services/githubReleases';
@@ -88,6 +89,14 @@ export function App() {
     return latestRelease;
   }, [releases, selectedReleaseId, latestRelease]);
 
+  // A direct fragment link can arrive before the releases finish loading.
+  const versionsReady = !loading && !error && !!activeRelease;
+  useEffect(() => {
+    if (versionsReady && window.location.hash === '#versions') {
+      document.getElementById('versions')?.scrollIntoView({ block: 'start' });
+    }
+  }, [versionsReady]);
+
   const cachedTimeLabel = useMemo(() => {
     if (!cachedAt) return null;
     return new Intl.DateTimeFormat('vi-VN', {
@@ -105,7 +114,7 @@ export function App() {
         repoStars={repoStars}
       />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5 sm:space-y-5 sm:py-7 sm:px-6">
         {warning && (
           <div className="space-y-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -198,7 +207,7 @@ export function App() {
                 <span>Thử lại</span>
               </button>
               <a
-                href={GITHUB_RELEASES_URL}
+                href={github.releases}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
@@ -210,14 +219,16 @@ export function App() {
           </div>
         ) : (
           <>
-            <StatsOverview stats={stats} />
-
             {latestRelease && <RecommendedCard release={latestRelease} />}
 
+            <SupportBanner />
+            <StatsOverview stats={stats} />
+
             {activeRelease && (
-              <section className="space-y-4">
-                <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/70">
-                  <div className="flex flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+              <section id="versions" className="scroll-mt-24 space-y-4 pt-2">
+                <h2 className="text-2xl font-bold tracking-tight">Tất cả phiên bản</h2>
+                <div className="flex flex-col gap-4 rounded-[22px] border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/70">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
                     <label
                       htmlFor="release-select"
                       className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200"
@@ -231,7 +242,7 @@ export function App() {
                       onChange={(e) =>
                         setSelectedReleaseId(Number(e.target.value))
                       }
-                      className="w-full flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="w-full min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm font-medium text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     >
                       {releases.map((release) => {
                         const badge = release.isLatest
@@ -261,7 +272,7 @@ export function App() {
                         setAbiFilter(e.target.value as ApkAbi | 'all')
                       }
                       aria-label="Lọc theo kiến trúc APK"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 focus:border-amber-500 focus:outline-none sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm font-medium text-slate-700 focus:border-amber-500 focus:outline-none sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
                       <option value="all">Mọi kiến trúc</option>
                       {SELECTABLE_ABIS.map((abi) => (

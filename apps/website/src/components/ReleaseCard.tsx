@@ -39,7 +39,7 @@ export function ReleaseCard({
   const hasNotes = Boolean(release.body && release.body.trim().length > 0);
 
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-slate-700">
+    <article className="rounded-[22px] border border-slate-200 bg-white p-4 sm:p-6 shadow-xs transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-slate-700">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -89,7 +89,7 @@ export function ReleaseCard({
           href={release.html_url}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          className="inline-flex shrink-0 items-center gap-1.5 self-start min-h-10 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           <span>Xem trên GitHub</span>

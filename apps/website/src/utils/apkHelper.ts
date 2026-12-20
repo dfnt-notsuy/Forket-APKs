@@ -18,7 +18,7 @@ export const ABI_METADATA: Record<ApkAbi, AbiMetadata> = {
   'arm64-v8a': {
     id: 'arm64-v8a',
     label: 'arm64-v8a',
-    shortDesc: '64-bit ARM (Khuyên dùng)',
+    shortDesc: '64-bit ARM',
     recommendedFor: 'Hầu hết điện thoại Android hiện đại (từ ~2018 trở lại đây).',
     recommended: true,
   },

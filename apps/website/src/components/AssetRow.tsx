@@ -57,7 +57,6 @@ export function AssetRow({ asset }: AssetRowProps) {
               title={abiMeta.recommendedFor}
             >
               {abiMeta.label}
-              {abiMeta.recommended ? ' · Khuyên dùng' : ''}
             </span>
           )}
         </div>
@@ -76,12 +75,12 @@ export function AssetRow({ asset }: AssetRowProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 pl-6 sm:pl-0">
+      <div className="flex items-center shrink-0 gap-2.5">
         <button
           type="button"
           onClick={handleCopy}
           title="Sao chép liên kết tải trực tiếp"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl max-sm:flex-1 border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           {copied ? (
             <>
@@ -93,14 +92,14 @@ export function AssetRow({ asset }: AssetRowProps) {
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              <span>Copy link</span>
+              <span>Sao chép</span>
             </>
           )}
         </button>
 
         <a
           href={asset.browser_download_url}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-600"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl max-sm:flex-1 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-amber-300 dark:text-stone-950 dark:hover:bg-amber-200"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Tải về</span>

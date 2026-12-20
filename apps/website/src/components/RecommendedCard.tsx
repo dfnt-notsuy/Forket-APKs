@@ -1,153 +1,76 @@
-import { CheckCircle2, Cpu, Download, Info, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowDown, Download, FileArchive } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { detectDevice } from '../utils/deviceAbi';
 import type { ApkAbi, ParsedRelease } from '../types/github';
-import {
-  ABI_METADATA,
-  SELECTABLE_ABIS,
-  formatBytes,
-  formatDate,
-  formatNumber,
-} from '../utils/apkHelper';
+import { ABI_METADATA, SELECTABLE_ABIS, formatBytes, formatDate } from '../utils/apkHelper';
 
-interface RecommendedCardProps {
-  release: ParsedRelease;
-}
+export function RecommendedCard({ release }: { release: ParsedRelease }) {
+  const [choice, setChoice] = useState<ApkAbi | null>(null);
+  const [device, setDevice] = useState<Awaited<ReturnType<typeof detectDevice>>>();
+  useEffect(() => {
+    let active = true;
+    void detectDevice().then(result => {
+      if (active) setDevice(result);
+    });
+    return () => { active = false; };
+  }, []);
 
-export function RecommendedCard({ release }: RecommendedCardProps) {
-  const [selectedAbi, setSelectedAbi] = useState<ApkAbi>('arm64-v8a');
-
-  const matchedAsset =
-    release.apkAssets.find((a) => a.abi === selectedAbi) ??
-    release.apkAssets.find((a) => a.abi === 'universal') ??
-    release.apkAssets[0];
-
-  const isExactMatch = matchedAsset?.abi === selectedAbi;
-  const abiInfo = ABI_METADATA[selectedAbi];
+  const assets = release.apkAssets;
+  const match = assets.find(a => a.abi === device?.abi);
+  const universal = assets.find(a => a.abi === 'universal');
+  const asset = assets.find(a => a.abi === choice) ?? match ?? (device && !device.unsupported ? universal : undefined);
+  const reason = device?.abi && !match
+    ? `Phiên bản này không có tệp riêng cho ${device.abi}.`
+    : device?.message;
+  const options = [...SELECTABLE_ABIS, 'other' as const].filter(abi =>
+    assets.some(a => a.abi === abi));
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50/70 p-5 shadow-sm sm:p-6 dark:border-amber-500/25 dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-900">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-3 lg:max-w-xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-semibold text-white">
-              <Sparkles className="h-3.5 w-3.5" />
-              Phiên bản đề xuất
-            </span>
-            <span className="rounded-full bg-slate-900/5 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200">
-              {release.tag_name}
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              Phát hành: {formatDate(release.published_at ?? release.created_at)}
-            </span>
-          </div>
-
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-              {release.name || `Forket ${release.tag_name}`}
-            </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              Chọn kiến trúc thiết bị bên dưới để tải đúng tệp APK phù hợp nhất.
-              Phiên bản này hiện có{' '}
-              <strong className="font-semibold text-slate-900 dark:text-white">
-                {formatNumber(release.totalDownloads)}
-              </strong>{' '}
-              lượt tải.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              <Cpu className="h-3.5 w-3.5" />
-              Chọn kiến trúc thiết bị (ABI)
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {SELECTABLE_ABIS.map((abi) => {
-                const active = selectedAbi === abi;
-                const available = release.apkAssets.some((a) => a.abi === abi);
-                return (
-                  <button
-                    key={abi}
-                    type="button"
-                    onClick={() => setSelectedAbi(abi)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                      active
-                        ? 'border-amber-500 bg-amber-500 text-white shadow-xs'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50/50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-amber-500/50'
-                    } ${!available ? 'opacity-60' : ''}`}
-                  >
-                    <span>{abi}</span>
-                    {ABI_METADATA[abi].recommended && (
-                      <CheckCircle2
-                        className={`h-3.5 w-3.5 ${
-                          active ? 'text-white' : 'text-emerald-500'
-                        }`}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-start gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs text-slate-600 ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:text-slate-300 dark:ring-slate-700/70">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
-              <div>
-                <span className="font-semibold text-slate-800 dark:text-slate-100">
-                  {abiInfo.shortDesc}:
-                </span>{' '}
-                {abiInfo.recommendedFor}
-              </div>
-            </div>
-          </div>
+    <section className="download-hero">
+      <img src="/android.svg" alt="" className="mascot" />
+      <div className="relative">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 font-bold">
+            <span className="size-2 rounded-full bg-green-600" />
+            {release.prerelease ? 'Thử nghiệm' : 'Mới nhất'} · {release.tag_name}
+          </span>
+          {formatDate(release.published_at ?? release.created_at)}
         </div>
-
-        {matchedAsset ? (
-          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs lg:w-80 dark:border-slate-700 dark:bg-slate-900">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
-                  {matchedAsset.abi}
-                </span>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {matchedAsset.size > 0
-                    ? formatBytes(matchedAsset.size)
-                    : 'APK'}
-                </span>
-              </div>
-
-              <p
-                className="mt-2 truncate font-mono text-xs font-medium text-slate-800 dark:text-slate-200"
-                title={matchedAsset.name}
-              >
-                {matchedAsset.name}
-              </p>
-
-              {!isExactMatch && (
-                <p className="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
-                  Không có bản {selectedAbi} riêng, đã chọn bản thay thế phù hợp.
-                </p>
-              )}
-
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                Lượt tải file này:{' '}
-                <strong className="text-slate-800 dark:text-slate-200">
-                  {formatNumber(matchedAsset.download_count)}
-                </strong>
-              </p>
+        <h2 className="mt-4 text-[clamp(1.65rem,7.8vw,2.2rem)] sm:text-[clamp(2rem,4.3vw,3.65rem)] leading-tight font-extrabold tracking-[-.055em]">Forket cho Android</h2>
+        <p className="mt-2 text-sm sm:text-base">Chọn bản APK phù hợp với thiết bị Android 12+ của bạn.</p>
+        {assets.length > 0 ? (
+          <>
+            <div role="group" aria-label="Kiến trúc thiết bị" className="mt-6 flex flex-wrap gap-2.5">
+              {options.map(abi => (
+                <button key={abi} aria-pressed={abi === asset?.abi} onClick={() => setChoice(abi)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-amber-900/15 bg-white/50 px-3.5 text-[13px] font-semibold transition hover:bg-white aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white max-sm:grow">
+                  {ABI_METADATA[abi].label}
+                </button>
+              ))}
             </div>
-
-            <a
-              href={matchedAsset.browser_download_url}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-amber-500/25 transition hover:bg-amber-600 active:scale-[0.99]"
-            >
-              <Download className="h-4 w-4" />
-              Tải APK ngay
-            </a>
-          </div>
-        ) : (
-          <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
-            Phiên bản này chưa có tệp APK đính kèm.
-          </div>
-        )}
+            <div aria-live="polite" className="mt-4 text-[13px] leading-5 text-stone-700">
+              <p>
+                {match && <strong>Gợi ý cài {match.abi}. </strong>}
+                {reason ?? 'Đang kiểm tra thiết bị…'}
+              </p>
+              {asset ? (
+                <>
+                  {!choice && !match && universal && <p>Bản universal dùng được cho nhiều kiến trúc.</p>}
+                  {choice && <p>{ABI_METADATA[asset.abi].recommendedFor}</p>}
+                  <p className="mt-3 flex items-center gap-2 font-semibold [overflow-wrap:anywhere]"><FileArchive size={16} className="shrink-0" />{asset.name}</p>
+                </>
+              ) : device && !device.unsupported && <p>Hãy chọn kiến trúc của thiết bị để tải APK.</p>}
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {asset && <a href={asset.browser_download_url} title={asset.name}
+                className="inline-flex items-center justify-center min-h-13 gap-2.5 rounded-2xl bg-stone-950 px-4 sm:px-6 text-sm sm:text-base font-bold text-white shadow-sm transition hover:bg-stone-800 max-sm:w-full">
+                <Download size={20} /> Tải APK ngay
+                {asset.size > 0 && <span className="border-l border-white/30 pl-3 text-sm font-medium text-stone-200">{formatBytes(asset.size)}</span>}
+              </a>}
+              <a href="#versions" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border border-stone-900/15 bg-white/35 px-5 text-sm font-semibold transition hover:bg-white/75 max-sm:w-full">Bản khác <ArrowDown size={16}/></a>
+            </div>
+          </>
+        ) : <p className="mt-6">Phiên bản này chưa có tệp APK đính kèm.</p>}
       </div>
     </section>
   );

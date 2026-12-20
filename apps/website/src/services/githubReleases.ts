@@ -1,18 +1,10 @@
+import { github } from '../config';
 import type {
   FetchReleasesResult,
   GitHubAsset,
   GitHubRelease,
 } from '../types/github';
 import { parseReleases } from '../utils/apkHelper';
-
-export const GITHUB_OWNER = 'dfnt-notsuy';
-export const GITHUB_REPO = 'Forket-APKs';
-export const GITHUB_REPO_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`;
-export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
-export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
-const REPO_API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
-const API_URL = `${REPO_API_URL}/releases?per_page=100`;
-const RAW_VERSION_URL = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/version.json`;
 
 const CACHE_KEY = 'forket_apks_releases_cache_v1';
 const STARS_CACHE_KEY = 'forket_apks_stars_cache_v1';
@@ -104,7 +96,7 @@ async function fetchStaticSnapshot(): Promise<GitHubRelease[] | null> {
 
 async function fetchVersionJsonFallback(): Promise<GitHubRelease[] | null> {
   try {
-    const res = await fetch(RAW_VERSION_URL);
+    const res = await fetch(github.versionJson);
     if (!res.ok) return null;
     const v = (await res.json()) as VersionJsonFallback;
     if (!v?.tag || !v?.apk_assets) return null;
@@ -115,7 +107,7 @@ async function fetchVersionJsonFallback(): Promise<GitHubRelease[] | null> {
         name: filename,
         size: 0,
         download_count: 0,
-        browser_download_url: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/${encodeURIComponent(v.tag)}/${encodeURIComponent(filename)}`,
+        browser_download_url: `${github.releases}/download/${encodeURIComponent(v.tag)}/${encodeURIComponent(filename)}`,
         content_type: 'application/vnd.android.package-archive',
         updated_at: v.published_at ?? new Date().toISOString(),
       }),
@@ -130,7 +122,7 @@ async function fetchVersionJsonFallback(): Promise<GitHubRelease[] | null> {
       prerelease: false,
       published_at: v.published_at ?? null,
       created_at: v.published_at ?? new Date().toISOString(),
-      html_url: `${GITHUB_RELEASES_URL}/tag/${encodeURIComponent(v.tag)}`,
+      html_url: `${github.releases}/tag/${encodeURIComponent(v.tag)}`,
       assets,
     };
 
@@ -210,7 +202,7 @@ export async function fetchGitHubReleases(
   }
 
   try {
-    const response = await fetch(API_URL, { headers });
+    const response = await fetch(github.releasesApi, { headers });
 
     const remainingHeader = response.headers.get('X-RateLimit-Remaining');
     const resetHeader = response.headers.get('X-RateLimit-Reset');
@@ -298,7 +290,7 @@ export async function fetchRepoStars(
   }
 
   try {
-    const res = await fetch(REPO_API_URL, { headers });
+    const res = await fetch(github.api, { headers });
     if (!res.ok) {
       return cachedStars?.stars ?? null;
     }

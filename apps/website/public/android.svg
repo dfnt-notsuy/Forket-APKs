@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360">
+ <defs>
+  <path id="shine" d="M0-22Q3-3 18 0Q3 3 0 22Q-3 3-18 0Q-3-3 0-22Z" fill="white" stroke="#25251e" stroke-width="3"/>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#df9e1f"/></pattern>
+ </defs>
+ <circle cx="230" cy="185" r="154" fill="#ffcf50"/>
+ <circle cx="208" cy="183" r="154" fill="url(#dots)" opacity=".55"/>
+ <ellipse cx="225" cy="326" rx="137" ry="12" fill="#d49417" opacity=".4"/>
+ <g stroke="#20241f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(7 225 190)">
+   <g fill="#85e889">
+    <rect x="151" y="235" width="48" height="91" rx="24" transform="rotate(9 175 235)"/>
+    <rect x="247" y="235" width="48" height="91" rx="24" transform="rotate(-12 271 235)"/>
+    <rect x="125" y="160" width="195" height="113" rx="46"/>
+    <path d="M158 88l-25-40m153 40 25-40" stroke-width="8"/>
+    <path d="M109 159a113 99 0 0 1 226 0q0 9-9 9H118q-9 0-9-9Z"/>
+   </g>
+   <path d="M126 145q9-45 56-64" stroke="white" opacity=".75" fill="none" stroke-width="8"/>
+   <g fill="#20241f"><ellipse cx="170" cy="126" rx="7" ry="11"/><ellipse cx="275" cy="126" rx="7" ry="11"/></g>
+   <path d="M209 137q13 16 26 0" fill="none"/>
+   <path d="M141 144h15m133 0h15" stroke="#ff9884" stroke-width="10"/>
+   <g transform="rotate(-14 220 220)">
+    <path fill="#fff" d="M181 188l12-22h54l12 22"/>
+    <rect x="139" y="177" width="26" height="17" rx="5" fill="#ff7959"/>
+    <rect x="123" y="187" width="194" height="97" rx="17" fill="#fffdf5"/>
+    <path d="M124 216h192v43H124z" fill="#ffa938"/>
+    <circle cx="220" cy="235" r="40" fill="#fff"/>
+    <circle cx="220" cy="235" r="29" fill="#414456"/>
+    <circle cx="220" cy="235" r="17" fill="#232630"/>
+    <circle cx="210" cy="224" r="8" fill="white" stroke="none"/>
+    <path d="M278 203h16" stroke-width="9"/>
+   </g>
+   <g fill="#85e889">
+    <rect x="85" y="194" width="76" height="52" rx="26" transform="rotate(24 123 220)"/>
+    <rect x="284" y="183" width="75" height="52" rx="26" transform="rotate(-37 322 209)"/>
+   </g>
+  </g>
+  <path d="M62 145l-23-8m33-6-15-20m293 166 21 13m-12-28 25 3" fill="none"/>
+ </g>
+ <use href="#shine" x="89" y="66"/><use href="#shine" x="380" y="137"/><use href="#shine" x="69" y="268"/>
+ <use href="#shine" transform="translate(365 94) scale(.55)"/>
+</svg>
