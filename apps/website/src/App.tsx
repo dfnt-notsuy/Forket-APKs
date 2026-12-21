@@ -114,7 +114,7 @@ export function App() {
         repoStars={repoStars}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5 sm:space-y-5 sm:py-7 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-3 py-3 min-[375px]:px-4 sm:space-y-5 sm:py-7 sm:px-6">
         {warning && (
           <div className="space-y-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -227,7 +227,7 @@ export function App() {
             {activeRelease && (
               <section id="versions" className="scroll-mt-24 space-y-4 pt-2">
                 <h2 className="text-2xl font-bold tracking-tight">Tất cả phiên bản</h2>
-                <div className="flex flex-col gap-4 rounded-[22px] border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/70">
+                <div className="flex flex-col gap-4 rounded-[22px] border border-slate-200 bg-white p-4 shadow-xs sm:p-5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/70">
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
                     <label
                       htmlFor="release-select"

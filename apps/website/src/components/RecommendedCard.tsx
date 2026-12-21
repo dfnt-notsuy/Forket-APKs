@@ -27,22 +27,22 @@ export function RecommendedCard({ release }: { release: ParsedRelease }) {
 
   return (
     <section className="download-hero">
-      <img src="/android.svg" alt="" className="mascot" />
+      <img src="/robot-3d.webp" width="880" height="880" alt="" className="mascot" />
       <div className="relative">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+        <div className="hero-meta flex flex-wrap items-center gap-3 text-xs font-medium">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 font-bold">
             <span className="size-2 rounded-full bg-green-600" />
             {release.prerelease ? 'Thử nghiệm' : 'Mới nhất'} · {release.tag_name}
           </span>
-          {formatDate(release.published_at ?? release.created_at)}
+          <span>{formatDate(release.published_at ?? release.created_at)}</span>
         </div>
         <h2 className="mt-4 text-[clamp(1.65rem,7.8vw,2.2rem)] sm:text-[clamp(2rem,4.3vw,3.65rem)] leading-tight font-extrabold tracking-[-.055em]">Forket cho Android</h2>
-        <p className="mt-2 text-sm sm:text-base">Chọn bản APK phù hợp với thiết bị Android 12+ của bạn.</p>
+        <p className="mt-2 text-sm sm:text-base">Chọn bản APK cho thiết bị Android 12+.</p>
         {assets.length > 0 ? (
           <>
-            <div role="group" aria-label="Kiến trúc thiết bị" className="mt-6 flex flex-wrap gap-2.5">
+            <div role="group" aria-label="Kiến trúc thiết bị" className="abi-options mt-6 flex flex-wrap gap-2.5">
               {options.map(abi => (
-                <button key={abi} aria-pressed={abi === asset?.abi} onClick={() => setChoice(abi)}
+                <button key={abi} data-abi={abi} aria-pressed={abi === asset?.abi} onClick={() => setChoice(abi)}
                   className="inline-flex min-h-10 items-center justify-center rounded-xl border border-amber-900/15 bg-white/50 px-3.5 text-[13px] font-semibold transition hover:bg-white aria-pressed:border-stone-800 aria-pressed:bg-stone-800 aria-pressed:text-white max-sm:grow">
                   {ABI_METADATA[abi].label}
                 </button>
@@ -61,7 +61,7 @@ export function RecommendedCard({ release }: { release: ParsedRelease }) {
                 </>
               ) : device && !device.unsupported && <p>Hãy chọn kiến trúc của thiết bị để tải APK.</p>}
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="hero-actions mt-5 flex flex-wrap items-center gap-3">
               {asset && <a href={asset.browser_download_url} title={asset.name}
                 className="inline-flex items-center justify-center min-h-13 gap-2.5 rounded-2xl bg-stone-950 px-4 sm:px-6 text-sm sm:text-base font-bold text-white shadow-sm transition hover:bg-stone-800 max-sm:w-full">
                 <Download size={20} /> Tải APK ngay

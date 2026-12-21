@@ -27,7 +27,7 @@ function GroupLinks({ horizontal = false }: { horizontal?: boolean }) {
 
 export function SupportBanner() {
   return (
-    <aside className="flex flex-col gap-4 rounded-[22px] border border-sky-100 bg-sky-50/80 p-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between dark:border-sky-900 dark:bg-sky-950/50">
+    <aside className="flex flex-col gap-4 rounded-[22px] border border-sky-100 bg-sky-50/80 p-4 sm:py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between dark:border-sky-900 dark:bg-sky-950/50">
       <div className="flex items-center gap-4">
         <MessagesSquare className="hidden size-12 shrink-0 rounded-2xl bg-sky-100 p-2.5 text-sky-700 sm:block dark:bg-sky-900 dark:text-sky-300" size={32} />
         <div>

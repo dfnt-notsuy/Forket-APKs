@@ -56,19 +56,19 @@ export function StatsOverview({ stats }: StatsOverviewProps) {
         return (
           <div
             key={card.label}
-            className="min-w-0 bg-white p-4 sm:px-6 sm:py-5 dark:bg-slate-900"
+            className="min-w-0 bg-white p-3 sm:px-6 sm:py-5 dark:bg-slate-900"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
                 {card.label}
               </span>
               <span
-                className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg ${card.accent}`}
+                className={`inline-flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-lg ${card.accent}`}
               >
                 <Icon className="h-4 w-4" />
               </span>
             </div>
-            <div className="mt-2 truncate text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+            <div className="mt-2 break-words text-lg font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
               {card.value}
             </div>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
