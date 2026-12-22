@@ -4,6 +4,7 @@ const apiUrl = `https://api.github.com/repos/${repository}`;
 
 export const community = {
   messenger: 'https://m.me/ch/AbaXcHUXBwxUoRIj',
+  discord: 'https://discord.gg/47buy9nMGc',
   telegramGroup: 'https://t.me/+9Hh-mUgOejU4ZDI9',
   telegramChannel: 'https://t.me/Forket_Android',
 } as const;

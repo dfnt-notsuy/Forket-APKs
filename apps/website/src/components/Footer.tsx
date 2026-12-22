@@ -1,5 +1,8 @@
+import telegram from '../assets/telegram.svg';
+import discord from '../assets/discord.svg';
+import messenger from '../assets/messenger.svg';
 import { community, github } from '../config';
-import { AlertTriangle, Bug, MessageCircle, Send } from 'lucide-react';
+import { AlertTriangle, Bug } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -23,13 +26,13 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center dark:text-slate-400">
+        <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <p>
             Forket được phát triển trong dự án Locket Dio · Dữ liệu lấy trực
             tiếp từ GitHub Releases.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:flex sm:flex-wrap sm:gap-5">
             <a
               href={github.issues}
               target="_blank"
@@ -45,7 +48,7 @@ export function Footer() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
             >
-              <Send className="h-3.5 w-3.5 text-sky-500" />
+              <img src={telegram} alt="" className="size-4 object-contain" />
               <span>Kênh Telegram</span>
             </a>
             <a
@@ -54,8 +57,17 @@ export function Footer() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-sky-500" />
+              <img src={telegram} alt="" className="size-4 object-contain" />
               <span>Nhóm Telegram</span>
+            </a>
+            <a
+              href={community.discord}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
+            >
+              <img src={discord} alt="" className="size-4 object-contain" />
+              <span>Nhóm Discord</span>
             </a>
             <a
               href={community.messenger}
@@ -63,7 +75,7 @@ export function Footer() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-slate-800 dark:hover:text-slate-200"
             >
-              <MessageCircle className="size-3.5 text-blue-500" />
+              <img src={messenger} alt="" className="size-4 object-contain" />
               <span>Nhóm Messenger</span>
             </a>
           </div>

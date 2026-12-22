@@ -1,41 +1,57 @@
+import githubLogo from '../assets/github.svg';
+import telegram from '../assets/telegram.svg';
+import discord from '../assets/discord.svg';
+import messenger from '../assets/messenger.svg';
 import { community, github } from '../config';
-import { ArrowUpRight, Bug, Github, MessageCircle, MessagesSquare, Send, X } from 'lucide-react';
+import { ArrowUpRight, Bug, MessagesSquare, X } from 'lucide-react';
 import { useRef } from 'react';
 
+function TelegramIcon({ size }: { size: number }) {
+  return <img src={telegram} alt="" width={size} height={size} />;
+}
+
+function GitHubIcon({ size }: { size: number }) {
+  return <img src={githubLogo} alt="" width={size} height={size} className="dark:invert" />;
+}
+
 const links = [
-  { icon: Send, title: 'Kênh thông báo', detail: 'Theo dõi bản mới trên Telegram', href: community.telegramChannel },
+  { icon: TelegramIcon, title: 'Kênh thông báo', detail: 'Theo dõi bản mới trên Telegram', href: community.telegramChannel },
   { icon: Bug, title: 'Báo lỗi hoặc góp ý', detail: 'Tạo yêu cầu trên GitHub Issues', href: github.issues },
-  { icon: Github, title: 'GitHub Releases', detail: 'Xem lịch sử phát hành', href: github.releases },
-  { icon: Github, title: 'Forket trên GitHub', detail: 'Xem và đánh dấu sao dự án', href: github.repo },
+  { icon: GitHubIcon, title: 'GitHub Releases', detail: 'Xem lịch sử phát hành', href: github.releases },
+  { icon: GitHubIcon, title: 'Forket trên GitHub', detail: 'Xem và đánh dấu sao dự án', href: github.repo },
 ];
 
-function GroupLinks({ horizontal = false }: { horizontal?: boolean }) {
-  const button = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white transition';
+const groups = [
+  { name: 'Telegram', href: community.telegramGroup, logo: telegram },
+  { name: 'Discord', href: community.discord, logo: discord },
+  { name: 'Messenger', href: community.messenger, logo: messenger },
+];
+
+function GroupLinks({ banner = false }: { banner?: boolean }) {
   return (
-    <div className={`grid shrink-0 gap-3 ${horizontal ? 'sm:grid-cols-2' : ''}`}>
-      <a href={community.telegramGroup} target="_blank" rel="noreferrer"
-        className={`${button} bg-sky-700 hover:bg-sky-800`}>
-        <Send size={17} /> Nhóm Telegram <ArrowUpRight size={16} />
-      </a>
-      <a href={community.messenger} target="_blank" rel="noreferrer"
-        className={`${button} bg-blue-600 hover:bg-blue-700`}>
-        <MessageCircle size={17} /> Nhóm Messenger <ArrowUpRight size={16} />
-      </a>
+    <div className={`grid gap-2 ${banner ? 'min-[360px]:grid-cols-3 lg:w-3/5' : ''}`}>
+      {groups.map(({ name, href, logo }) => (
+        <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={`Nhóm ${name}`}
+          className={`group flex items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 text-sm font-semibold text-slate-800 transition hover:border-sky-400 hover:shadow-sm focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-sky-400 ${
+            banner ? 'min-[360px]:max-sm:flex-col min-[360px]:max-sm:px-1 min-[360px]:max-sm:py-3 min-[360px]:max-sm:text-xs' : ''
+          }`}>
+          <img src={logo} alt="" className="size-8 shrink-0 object-contain" />
+          {name}
+          <ArrowUpRight size={16} className={`ml-auto text-slate-400 group-hover:text-sky-500 ${banner ? 'min-[360px]:max-sm:hidden' : ''}`} />
+        </a>
+      ))}
     </div>
   );
 }
 
 export function SupportBanner() {
   return (
-    <aside className="flex flex-col gap-4 rounded-[22px] border border-sky-100 bg-sky-50/80 p-4 sm:py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between dark:border-sky-900 dark:bg-sky-950/50">
-      <div className="flex items-center gap-4">
-        <MessagesSquare className="hidden size-12 shrink-0 rounded-2xl bg-sky-100 p-2.5 text-sky-700 sm:block dark:bg-sky-900 dark:text-sky-300" size={32} />
-        <div>
-          <h2 className="font-bold sm:text-lg">Cần hỗ trợ cài Forket?</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Hỏi cộng đồng cách chọn APK, cài đặt hoặc xử lý lỗi.</p>
-        </div>
+    <aside className="flex flex-col gap-4 rounded-[22px] border border-sky-100 bg-sky-50/80 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between dark:border-sky-900 dark:bg-sky-950/50">
+      <div>
+        <h2 className="font-bold sm:text-lg">Cần hỗ trợ cài Forket?</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Chọn một nhóm để hỏi cách cài đặt hoặc xử lý lỗi.</p>
       </div>
-      <GroupLinks horizontal />
+      <GroupLinks banner />
     </aside>
   );
 }

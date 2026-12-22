@@ -24,6 +24,7 @@
 <p align="center">
   <a href="https://t.me/Forket_Android"><img src="https://img.shields.io/badge/K%C3%AAnh%20Telegram-Tham%20gia-26A5E4?logo=telegram&amp;logoColor=white" alt="Kênh Telegram" /></a>
   <a href="https://t.me/+9Hh-mUgOejU4ZDI9"><img src="https://img.shields.io/badge/Nh%C3%B3m%20chat-Tham%20gia-26A5E4?logo=telegram&amp;logoColor=white" alt="Nhóm chat Telegram" /></a>
+  <a href="https://discord.gg/47buy9nMGc"><img src="https://img.shields.io/badge/Nh%C3%B3m%20Discord-Tham%20gia-5865F2?logo=discord&amp;logoColor=white" alt="Nhóm Discord" /></a>
 </p>
 
 Forket là ứng dụng Android bên thứ ba, không phải ứng dụng chính thức và không được Locket bảo trợ. Repository này dùng để đăng README và các bản APK phát hành.
@@ -117,6 +118,7 @@ Một số tính năng cần đăng nhập, quyền phù hợp hoặc gói tài 
 - [Báo lỗi / góp ý trên GitHub](https://github.com/dfnt-notsuy/Forket-APKs/issues)
 - [Kênh Telegram](https://t.me/Forket_Android)
 - [Nhóm chat Telegram](https://t.me/+9Hh-mUgOejU4ZDI9)
+- [Nhóm Discord](https://discord.gg/47buy9nMGc)
 
 Khi báo lỗi, hãy ghi phiên bản Forket và phiên bản Android. Không đăng mật khẩu, mã xác thực, token đăng nhập hoặc dữ liệu riêng tư lên issue công khai.
 
