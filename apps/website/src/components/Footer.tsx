@@ -28,8 +28,7 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <p>
-            Forket được phát triển trong dự án Locket Dio · Dữ liệu lấy trực
-            tiếp từ GitHub Releases.
+            Thông tin phiên bản được lấy từ GitHub Releases.
           </p>
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:flex sm:flex-wrap sm:gap-5">

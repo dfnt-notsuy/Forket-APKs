@@ -20,7 +20,7 @@ export function Header({
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <img src="/favicon.svg" alt="" width="38" height="38" />
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Forket</h1>
+          <a href="#intro" className="text-xl sm:text-2xl font-extrabold tracking-tight">Forket</a>
         </div>
 
         <div className="flex items-center gap-2.5">

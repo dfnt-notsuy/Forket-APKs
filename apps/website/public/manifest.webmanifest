@@ -1,7 +1,7 @@
 {
-  "name": "Forket for Android — Tải APK",
-  "short_name": "Forket APKs",
-  "description": "Trung tâm tải APK chính thức của Forket for Android (Locket Dio): chọn đúng biến thể thiết bị, xem ghi chú phát hành và thống kê lượt tải.",
+  "name": "Forket cho Android",
+  "short_name": "Forket",
+  "description": "Forket là ứng dụng Android của bên thứ ba giúp bạn đăng ảnh và video từ thư viện, chọn người xem và tùy chỉnh widget Locket trên màn hình chính.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#020617",

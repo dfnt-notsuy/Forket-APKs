@@ -26,8 +26,7 @@ export function RecommendedCard({ release }: { release: ParsedRelease }) {
     assets.some(a => a.abi === abi));
 
   return (
-    <section className="download-hero">
-      <img src="/robot-3d.webp" width="880" height="880" alt="" className="mascot" />
+    <section className="rounded-[22px] border border-amber-200 bg-amber-50 p-5 text-stone-900 sm:p-8">
       <div className="relative">
         <div className="hero-meta flex flex-wrap items-center gap-3 text-xs font-medium">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 font-bold">
@@ -36,8 +35,8 @@ export function RecommendedCard({ release }: { release: ParsedRelease }) {
           </span>
           <span>{formatDate(release.published_at ?? release.created_at)}</span>
         </div>
-        <h2 className="mt-4 text-[clamp(1.65rem,7.8vw,2.2rem)] sm:text-[clamp(2rem,4.3vw,3.65rem)] leading-tight font-extrabold tracking-[-.055em]">Forket cho Android</h2>
-        <p className="mt-2 text-sm sm:text-base">Chọn bản APK cho thiết bị Android 12+.</p>
+        <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Tải Forket cho Android</h2>
+        <p className="mt-2 text-sm sm:text-base">Dành cho Android 12 trở lên. Nếu chưa biết chọn bản nào, hãy dùng bản Universal khi có sẵn.</p>
         {assets.length > 0 ? (
           <>
             <div role="group" aria-label="Kiến trúc thiết bị" className="abi-options mt-6 flex flex-wrap gap-2.5">

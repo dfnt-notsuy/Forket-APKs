@@ -74,7 +74,7 @@
 
 button, select { cursor: pointer; }
 :is(a, button, select):focus-visible { outline: 3px solid #0284c7; outline-offset: 3px; }
-.download-hero {
+.intro-hero {
   position: relative;
   overflow: hidden;
   border-radius: 28px;
@@ -94,13 +94,13 @@ button, select { cursor: pointer; }
   transform: translateY(-50%);
 }
 @media (max-width: 850px) {
-  .download-hero { padding: 28px 33% 28px 24px; }
+  .intro-hero { padding: 28px 33% 28px 24px; }
   .mascot { width: 35%; right: 0; }
 }
 @media (width < 640px) {
   header > div, header > div > div { gap: 8px; }
   header > div { padding-block: 12px; }
-  .download-hero {
+  .intro-hero {
     --robot-size: clamp(102px, 32vw, 156px);
     padding: clamp(16px, 5vw, 24px);
     border-radius: 22px;
@@ -111,18 +111,11 @@ button, select { cursor: pointer; }
     right: 2%;
     transform: none;
   }
-  .hero-meta, .download-hero h2 { margin-right: calc(var(--robot-size) - 14px); }
-  .hero-meta { align-items: flex-start; flex-direction: column; gap: 6px; }
-  .hero-meta > span:first-child { overflow-wrap: anywhere; }
-  .hero-meta > span:last-child { font-size: 11px; }
-  .download-hero h2 {
-    font-size: clamp(26px, 7.5vw, 36px);
-    line-height: 1.08;
-    margin-top: 12px;
-    text-wrap: balance;
-    min-height: calc(var(--robot-size) - 60px);
+  .intro-title {
+    margin-right: var(--robot-size);
+    min-height: var(--robot-size);
   }
-  .download-hero h2 + p { margin-top: 14px; font-size: 13px; }
+  .hero-meta { overflow-wrap: anywhere; }
   .abi-options { gap: 8px; margin-top: 16px; }
   .abi-options button { flex: 1 0 28%; padding-inline: 5px; min-height: 44px; font-size: 12px; }
   .abi-options:has(> :nth-child(5):last-child) button:nth-child(-n+2),
