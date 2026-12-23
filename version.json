@@ -1,24 +1,24 @@
 {
-  "latest_version": "2.7.1",
-  "latest_version_code": 2710,
-  "tag": "v2.7.1",
-  "published_at": "2026-12-23T18:59:46Z",
+  "latest_version": "2.7.1-hotfix",
+  "latest_version_code": 2711,
+  "tag": "v2.7.1-hotfix",
+  "published_at": "2026-12-23T19:38:13Z",
   "grace_hours": 24,
   "force_immediately": false,
   "min_supported_version_code": 0,
   "apk_assets": {
-    "arm64-v8a": "forket-2.7.1-arm64-v8a-release.apk",
-    "armeabi-v7a": "forket-2.7.1-armeabi-v7a-release.apk",
-    "x86_64": "forket-2.7.1-x86_64-release.apk",
-    "x86": "forket-2.7.1-x86-release.apk",
-    "universal": "forket-2.7.1-universal-release.apk"
+    "arm64-v8a": "forket-2.7.1-hotfix-arm64-v8a-release.apk",
+    "armeabi-v7a": "forket-2.7.1-hotfix-armeabi-v7a-release.apk",
+    "x86_64": "forket-2.7.1-hotfix-x86_64-release.apk",
+    "x86": "forket-2.7.1-hotfix-x86-release.apk",
+    "universal": "forket-2.7.1-hotfix-universal-release.apk"
   },
-  "assets_updated_at": "2026-12-23T18:59:46Z",
+  "assets_updated_at": "2026-12-23T19:38:13Z",
   "apk_assets_sha256": {
-    "arm64-v8a": "3e01941c9bbf4f44a1b158833a7f6f46b902c234944cf9bb7311b703ffeabc8d",
-    "armeabi-v7a": "fe890273ba0a096ca0f4cf0302b73c304992d36f0a9d5f1dd32d00bbfbb6d209",
-    "x86_64": "784d33537ae266a96a6ec8d9afed7a856abe25a81350bf35df46067c8505353c",
-    "x86": "fa423e07e409a63269660cc45ea1dbf00b163fa4d5541a4c6d9fd0f6a62a0644",
-    "universal": "bf2a1e715bed79a8cb95603296bfe587873f4ee4262863cdf350e254baecad07"
+    "arm64-v8a": "ccc9b42d833bc0a7d51cf66999c6f1844b6b619b81c706abc4f1b925873e4507",
+    "armeabi-v7a": "050960700adf86049bfb69168c0f2fa1636edc8b209581c277f4fc040cf8d564",
+    "x86_64": "cf9c03ed646d9916d522caf975e67c11198ab0a5396e0a5e48dd19c399bbc266",
+    "x86": "5554edc91f7c2b2d8a4bd23c6c263e36d4d5413e2ebed723a9018265a4a4d373",
+    "universal": "55dcd5afa61f0ffb3d40f0a3ee2f5cec9477b793ba1ed6911a2b3071d4b80f1e"
   }
 }
