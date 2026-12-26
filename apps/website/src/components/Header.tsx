@@ -19,7 +19,7 @@ export function Header({
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <img src="/favicon.svg" alt="" width="38" height="38" />
+          <img src="/favicon.svg?v=robot" alt="" width="38" height="38" />
           <a href="#intro" className="text-xl sm:text-2xl font-extrabold tracking-tight">Forket</a>
         </div>
 
