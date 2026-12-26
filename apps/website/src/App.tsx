@@ -1,3 +1,4 @@
+import { FeatureGallery } from "./components/FeatureGallery";
 import { Introduction } from './components/Introduction';
 import { github } from './config';
 import { SupportBanner } from './components/Support';
@@ -117,6 +118,7 @@ export function App() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-3 py-3 min-[375px]:px-4 sm:space-y-5 sm:py-7 sm:px-6">
         <Introduction />
+        <FeatureGallery />
         <section id="download" aria-label="Tải Forket" className="scroll-mt-24 space-y-5">
           {warning && (
             <div className="space-y-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">

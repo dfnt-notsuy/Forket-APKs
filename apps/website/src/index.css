@@ -156,3 +156,17 @@ html:has(.support-menu[open]) { overflow: hidden; }
 }
 @keyframes open-support { from { transform: translateX(100%); } }
 @keyframes dim-page { from { opacity: 0; } }
+
+.gallery-track {
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+html:has(.gallery-dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-dialog[open]::backdrop,
+  .gallery-dialog .gallery-tools { animation: gallery-fade 350ms ease-out; }
+  .gallery-dialog img { animation: gallery-fade 300ms ease-out; }
+  .gallery-dialog.closing::backdrop,
+  .gallery-dialog.closing .gallery-tools { animation: gallery-hide 250ms ease-in forwards; }
+}
+@keyframes gallery-fade { from { opacity: 0; } }
+@keyframes gallery-hide { to { opacity: 0; } }
